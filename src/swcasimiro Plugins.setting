@@ -1,0 +1,682 @@
+{
+	Tools = ordered() {
+		swcasimiroPlugins = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "InputNode",
+					Source = "Input",
+				},
+
+				-- === FULL TALL COVER BANNER (4 STACKED 21px STRIPS -> ZERO CLIPPING!) ===
+				UI_Banner1 = InstanceInput { SourceOp = "InputNode", Source = "UI_Cover1", },
+				UI_Banner2 = InstanceInput { SourceOp = "InputNode", Source = "UI_Cover2", },
+				UI_Banner3 = InstanceInput { SourceOp = "InputNode", Source = "UI_Cover3", },
+				UI_Banner4 = InstanceInput { SourceOp = "InputNode", Source = "UI_Cover4", },
+
+				MasterMixIn = InstanceInput {
+					SourceOp = "MasterMix",
+					Source = "Mix",
+					Name = "Master Mix (Общая сила)",
+					Default = 1.0,
+				},
+
+				-- === MODULE 1: GLOW ===
+				UI_Sec_Glow = InstanceInput { SourceOp = "InputNode", Source = "Sec_Glow", },
+				Glow_On = InstanceInput { SourceOp = "InputNode", Source = "EnableGlow", },
+				Glow_Amount = InstanceInput { SourceOp = "InputNode", Source = "GlowAmount", },
+				Glow_Threshold = InstanceInput { SourceOp = "GlowCore", Source = "Threshold", Name = "Порог (Threshold)", Default = 0.45, },
+				Glow_CoreSize = InstanceInput { SourceOp = "GlowCore", Source = "XGlowSize", Name = "Радиус ядра (Core)", Default = 16.0, },
+				Glow_HaloSize = InstanceInput { SourceOp = "GlowWide", Source = "XGlowSize", Name = "Широкий ореол (Halo)", Default = 58.0, },
+				Glow_Gain = InstanceInput { SourceOp = "GlowWide", Source = "Gain", Name = "Яркость ореола", Default = 0.75, },
+
+				-- === MODULE 2: LIGHT RAYS ===
+				UI_Sec_Rays = InstanceInput { SourceOp = "InputNode", Source = "Sec_Rays", },
+				Rays_On = InstanceInput { SourceOp = "InputNode", Source = "EnableRays", },
+				Rays_Amount = InstanceInput { SourceOp = "InputNode", Source = "RaysAmount", },
+				Rays_Length = InstanceInput { SourceOp = "RaysBlur", Source = "Length", Name = "Длина лучей (Length)", Default = 0.28, },
+				Rays_Center = InstanceInput { SourceOp = "RaysBlur", Source = "Center", Name = "Центр лучей", },
+				Rays_Boost = InstanceInput { SourceOp = "RaysGain", Source = "Gain", Name = "Яркость лучей", Default = 1.6, },
+
+				-- === MODULE 3: COLOR GRADIENT (2 COLORS) ===
+				UI_Sec_Grad = InstanceInput { SourceOp = "InputNode", Source = "Sec_Grad", },
+				Grad_On = InstanceInput { SourceOp = "InputNode", Source = "EnableGrad", },
+				Grad_Amount = InstanceInput { SourceOp = "InputNode", Source = "GradAmount", },
+				Grad_Angle = InstanceInput { SourceOp = "InputNode", Source = "GradAngle", },
+				Grad_Color1_R = InstanceInput { SourceOp = "GradColor1", Source = "TopLeftRed", Name = "Цвет 1 (Color 1)", ControlGroup = 11, Default = 0.18, },
+				Grad_Color1_G = InstanceInput { SourceOp = "GradColor1", Source = "TopLeftGreen", ControlGroup = 11, Default = 0.85, },
+				Grad_Color1_B = InstanceInput { SourceOp = "GradColor1", Source = "TopLeftBlue", ControlGroup = 11, Default = 1.0, },
+				Grad_Color2_R = InstanceInput { SourceOp = "GradColor2", Source = "TopLeftRed", Name = "Цвет 2 (Color 2)", ControlGroup = 12, Default = 0.88, },
+				Grad_Color2_G = InstanceInput { SourceOp = "GradColor2", Source = "TopLeftGreen", ControlGroup = 12, Default = 0.22, },
+				Grad_Color2_B = InstanceInput { SourceOp = "GradColor2", Source = "TopLeftBlue", ControlGroup = 12, Default = 1.0, },
+
+				-- === MODULE 4: ROUNDED CORNERS ===
+				UI_Sec_Round = InstanceInput { SourceOp = "InputNode", Source = "Sec_Round", },
+				Round_On = InstanceInput { SourceOp = "InputNode", Source = "EnableRound", },
+				Round_Radius = InstanceInput { SourceOp = "RoundMask", Source = "CornerRadius", Name = "Радиус скругления", Default = 0.25, },
+				Round_W = InstanceInput { SourceOp = "RoundMask", Source = "Width", Name = "Ширина рамки", Default = 0.88, },
+				Round_H = InstanceInput { SourceOp = "RoundMask", Source = "Height", Name = "Высота рамки", Default = 0.88, },
+				Round_Center = InstanceInput { SourceOp = "RoundMask", Source = "Center", Name = "Позиция рамки", },
+				Round_Soft = InstanceInput { SourceOp = "RoundMask", Source = "SoftEdge", Name = "Мягкость краёв", Default = 0.002, },
+
+				-- === MODULE 5: PREMIERE ANIMATIONS (IN + OUT) ===
+				UI_Sec_Anim = InstanceInput { SourceOp = "InputNode", Source = "Sec_Anim", },
+				Anim_In_On = InstanceInput { SourceOp = "InputNode", Source = "EnableAnimIn", },
+				Anim_In_Style = InstanceInput { SourceOp = "InputNode", Source = "AnimInStyle", },
+				Anim_In_Dur = InstanceInput { SourceOp = "InputNode", Source = "AnimInDuration", },
+				Anim_Out_On = InstanceInput { SourceOp = "InputNode", Source = "EnableAnimOut", },
+				Anim_Out_Style = InstanceInput { SourceOp = "InputNode", Source = "AnimOutStyle", },
+				Anim_Out_Dur = InstanceInput { SourceOp = "InputNode", Source = "AnimOutDuration", },
+				Anim_Int = InstanceInput { SourceOp = "InputNode", Source = "AnimIntensity", },
+				Anim_BlurIn = InstanceInput { SourceOp = "InputNode", Source = "AnimBlur", },
+
+				-- === MODULE 6: ADOBE CAMERA SHAKE PACK ===
+				UI_Sec_Shake = InstanceInput { SourceOp = "InputNode", Source = "Sec_Shake", },
+				Shake_On = InstanceInput { SourceOp = "InputNode", Source = "EnableShake", },
+				Shake_Style = InstanceInput { SourceOp = "InputNode", Source = "ShakeStyle", },
+				Shake_Amp = InstanceInput { SourceOp = "InputNode", Source = "ShakeAmp", },
+				Shake_Speed = InstanceInput { SourceOp = "InputNode", Source = "ShakeSpeed", },
+				Shake_Tilt = InstanceInput { SourceOp = "InputNode", Source = "ShakeTilt", },
+				Shake_Zoom = InstanceInput { SourceOp = "InputNode", Source = "ShakeZoom", },
+				Shake_Blur = InstanceInput { SourceOp = "InputNode", Source = "ShakeBlur", },
+
+				-- === MODULE 7: ADOBE FX EXTRAS ===
+				UI_Sec_Extras = InstanceInput { SourceOp = "InputNode", Source = "Sec_Extras", },
+				RGB_On = InstanceInput { SourceOp = "InputNode", Source = "EnableRGBSplit", },
+				RGB_Amt = InstanceInput { SourceOp = "InputNode", Source = "RGBSplitAmt", },
+				Flash_On = InstanceInput { SourceOp = "InputNode", Source = "EnableFlash", },
+				Flash_Amt = InstanceInput { SourceOp = "InputNode", Source = "FlashAmt", },
+				ZBlur_On = InstanceInput { SourceOp = "InputNode", Source = "EnableZoomBlur", },
+				ZBlur_Amt = InstanceInput { SourceOp = "InputNode", Source = "ZoomBlurAmt", },
+				Vig_On = InstanceInput { SourceOp = "InputNode", Source = "EnableVignette", },
+				Vig_Amt = InstanceInput { SourceOp = "InputNode", Source = "VignetteAmt", },
+
+				-- === FOOTER ===
+				UI_Footer = InstanceInput { SourceOp = "InputNode", Source = "UI_FooterCredit", },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MasterMix",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				InputNode = Transform {
+					CtrlWZoom = false,
+					Comments = "swcasimiro Plugins — Full Pro Suite",
+					Inputs = {
+						EnableGlow = Input { Value = 1, },
+						GlowAmount = Input { Value = 0.75, },
+						EnableRays = Input { Value = 0, },
+						RaysAmount = Input { Value = 0.85, },
+						EnableGrad = Input { Value = 0, },
+						GradAmount = Input { Value = 1.0, },
+						GradAngle = Input { Value = 0.0, },
+						EnableRound = Input { Value = 0, },
+						EnableAnimIn = Input { Value = 0, },
+						AnimInStyle = Input { Value = 0, },
+						AnimInDuration = Input { Value = 12, },
+						EnableAnimOut = Input { Value = 0, },
+						AnimOutStyle = Input { Value = 0, },
+						AnimOutDuration = Input { Value = 12, },
+						AnimIntensity = Input { Value = 1.0, },
+						AnimBlur = Input { Value = 1.0, },
+						EnableShake = Input { Value = 0, },
+						ShakeStyle = Input { Value = 0, },
+						ShakeAmp = Input { Value = 1.0, },
+						ShakeSpeed = Input { Value = 1.0, },
+						ShakeTilt = Input { Value = 1.0, },
+						ShakeZoom = Input { Value = 1.06, },
+						ShakeBlur = Input { Value = 0.6, },
+						EnableRGBSplit = Input { Value = 0, },
+						RGBSplitAmt = Input { Value = 0.6, },
+						EnableFlash = Input { Value = 0, },
+						FlashAmt = Input { Value = 0.8, },
+						EnableZoomBlur = Input { Value = 0, },
+						ZoomBlurAmt = Input { Value = 0.5, },
+						EnableVignette = Input { Value = 0, },
+						VignetteAmt = Input { Value = 0.65, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -660, 49.5 } },
+					UserControls = ordered() {
+						UI_Cover1 = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							INP_Passive = true, INP_External = false, IC_NoLabel = true, LBLC_DropDownButton = false,
+							LINKS_Name = "<img src=\"data:image/png;base64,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\" width=\"220\" height=\"21\" />",
+						},
+						UI_Cover2 = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							INP_Passive = true, INP_External = false, IC_NoLabel = true, LBLC_DropDownButton = false,
+							LINKS_Name = "<img src=\"data:image/png;base64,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\" width=\"220\" height=\"21\" />",
+						},
+						UI_Cover3 = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							INP_Passive = true, INP_External = false, IC_NoLabel = true, LBLC_DropDownButton = false,
+							LINKS_Name = "<img src=\"data:image/png;base64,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\" width=\"220\" height=\"21\" />",
+						},
+						UI_Cover4 = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							INP_Passive = true, INP_External = false, IC_NoLabel = true, LBLC_DropDownButton = false,
+							LINKS_Name = "<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAAVCAMAAAAaY3DPAAAA/1BMVEWr1Xu12oPO5IvD3Yf3+pTl6o0AAAAVBwYlFhCmzXWazW81KBpTSC1kWjirpma0tm7Q4316c0mLhlTLyHnJ231GOiSZlVv//6JcUzTg3YWDekqe0HOknWN0akGim13CvHLa8JIfEgs+Mx6oslu/4Ic/MyFAMx9rZj+ZoWC9xIDBzIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd5rIGAAAAQHRSTlP///////8A////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAHTtpLgAABGFJREFUeNqdl4d24zgMRQGRMqniXpNJJpm27f8/cAFWkKLt2WWOJVtSKFyUBxIgDgT5FfknHRAxnsORrg/056+g6jrdW2uV7roOset6fTH2rGlcX//gU696zTc7vqffztZOF7p60H5cr8qate57uvtmZrpyuXQ0ba/Xxtqj3oG0C8XYDtFOiPbCvYHFPQmV4DDAxSd4EJw+fzMb3Ue4r8ZOPVNNzMjfHJniA/14cff6gNttD7Mx85Wf0coy3Dx0bh6GO0W4MRgonPxDwvmIwPOBOXxxunTOk0GGuxmzZzil2KiN4UAeDxPHIUB0ykfZRS+SueuHP9czPak+mW5eU+Am7d0wk5N0gBtGb1ZCY7jg/2yvSyr/eYpYQsUxlHCcQHtjzhwfB3eltDTfJ0PHuWALdAKMn3eZu93fBgY6ENw0e7h+4nTdnQLcOMbIRbhtcDViXVZhPIQMcBVe9YDyiUix6r3D36yxv26vm2O/uWmHkP9XMY/yXApFMLW7SuG+bsw7zdS7BDDbCEd5OQYS8m7wcohaPC2kY3iUlyG/H8Mh2fZBdlw83N83u35TXite9l5lyuH4ErEScXScZycqXHou8rtsaDYgCZ371rL9aVqGGaDKTHrRUBXdi7Xm5utrs+2daT2N7p+UkBWe/0AKZqpJvbGTOfIEr5QNL3rXgBsAU34uaX4PDiJcIZUycllRJtJ37RTvU1d1VYFx+hGYwlQwYmqa6vtGGfv1dHynmj3SXJWAp8hByiLE/wMHUiazUi3SkuBItb/tt5VepMISaC5QHCuHVycFfv611/qDxIjQ1i8lW9aS3JokDP4HOIRSLQu4QdA5YSNjrD3vi4ApxEbcHBt4mRFswVFblhK9fX0/HF17xCWcrzQQ9Y+/19taaVm8fpEEBKDVZPcfqnfty0VLBbZUZO4TVdLFUzXrGeNCxnf+E0ALTtoDuEjMlnq4iAwAzUyQk+bQubTohvmQzAn1VEmkcmLhotZFuEwnWjNATO0doSlpCreC7G7Ia8EomM8QaYYijJJJqOUook0goJw4hjLD9ogJGdi8WkKpDdFufuSkTkW/GjPcokju5eXTPif63bLP+ZtLBWkQchlyZqrQAzIcJlnOTi0tHgf4EuCaeXQ/ZKv7BRh6+LKJD3XZhYApj4HLzo1dWJBwxkL4nbop4GNRGJltrFa6wvmVWzLa6m4Hh2UvwkZm1x26ixVF42cF5y4Ff4hUrN1VveGLYxtlOopdGNzd7BDcqr2dE4GqVAWwbKCYZCsu3B8Ud1UoWDkT5GoWiuwTa0EhmI9ykuFWbbhiw1Ov6zBXTMwsCdd+pciqRZAK/5XtT6pOvf/C+9u4lYer6VLYl/sdKN8A8QSQW+ojuLgyKDtQkWilQifdBxnACg4bwriKcKvlnjzFonobNF8NYoUeX3lHj1H0t2If3W4hUFiS/13UXFP1VxmOzlgvTmKxt7es4tWAYmf7dLdfLpqewyEWpV34/G4rCFD/AqN+IZLquUIxAAAAAElFTkSuQmCC\" width=\"220\" height=\"21\" />",
+						},
+						Sec_Glow = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 6, INP_Default = 1,
+							LINKS_Name = "✦  GLOW", INP_External = false,
+						},
+						EnableGlow = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 1, LINKS_Name = "Включить GLOW", INP_Integer = true,
+						},
+						GlowAmount = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.75, INP_MinScale = 0.0, INP_MaxScale = 1.5, LINKS_Name = "Сила GLOW",
+						},
+						Sec_Rays = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 5, INP_Default = 1,
+							LINKS_Name = "☀  LIGHT RAYS  (Лучи света)", INP_External = false,
+						},
+						EnableRays = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Включить Light Rays", INP_Integer = true,
+						},
+						RaysAmount = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.85, INP_MinScale = 0.0, INP_MaxScale = 1.5, LINKS_Name = "Сила лучей",
+						},
+						Sec_Grad = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 9, INP_Default = 1,
+							LINKS_Name = "◧  COLOR GRADIENT  (2 Цвета)", INP_External = false,
+						},
+						EnableGrad = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Включить Gradient", INP_Integer = true,
+						},
+						GradAmount = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.0, INP_MaxScale = 1.0, LINKS_Name = "Сила градиента",
+						},
+						GradAngle = {
+							LINKID_DataType = "Number", INPID_InputControl = "ScrewControl",
+							INP_Default = 0.0, INP_MinScale = 0.0, INP_MaxScale = 360.0, LINKS_Name = "Угол градиента (Angle)",
+						},
+						Sec_Round = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 6, INP_Default = 1,
+							LINKS_Name = "▢  ROUNDED CORNERS  (Скругление краёв)", INP_External = false,
+						},
+						EnableRound = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Включить Скругление", INP_Integer = true,
+						},
+						Sec_Anim = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 8, INP_Default = 1,
+							LINKS_Name = "▶  ANIMATION  (Вход / Уход)", INP_External = false,
+						},
+						EnableAnimIn = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Анимация входа (In)", INP_Integer = true,
+						},
+						AnimInStyle = {
+							LINKID_DataType = "Number", INPID_InputControl = "ComboControl",
+							INP_Default = 0, INP_Integer = true, LINKS_Name = "Стиль входа (In)",
+							{ CCS_AddString = "Pop Bounce (Mister Horse)" },
+							{ CCS_AddString = "Slide Up (Выезд снизу)" },
+							{ CCS_AddString = "Slide Down (Выезд сверху)" },
+							{ CCS_AddString = "Slide Left (Выезд справа)" },
+							{ CCS_AddString = "Slide Right (Выезд слева)" },
+							{ CCS_AddString = "Zoom Slam (Ударный зум)" },
+							{ CCS_AddString = "Elastic Tilt Pop (Поп с наклоном)" },
+							{ CCS_AddString = "Spin In (Вращение)" },
+							{ CCS_AddString = "Cinematic Blur Fade (Film Impact)" },
+							{ CCS_AddString = "Camera Shake (Тряска Loop)" },
+							{ CCS_AddString = "Float / Breath (Парение Loop)" },
+						},
+						AnimInDuration = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 12, INP_MinScale = 3, INP_MaxScale = 60, INP_Integer = true,
+							LINKS_Name = "Длительность входа (Кадры)",
+						},
+						EnableAnimOut = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Анимация ухода (Out)", INP_Integer = true,
+						},
+						AnimOutStyle = {
+							LINKID_DataType = "Number", INPID_InputControl = "ComboControl",
+							INP_Default = 0, INP_Integer = true, LINKS_Name = "Стиль ухода (Out)",
+							{ CCS_AddString = "Pop Bounce Out (Отскок и сжатие)" },
+							{ CCS_AddString = "Slide Down Out (Уход вниз)" },
+							{ CCS_AddString = "Slide Up Out (Уход вверх)" },
+							{ CCS_AddString = "Slide Left Out (Уход влево)" },
+							{ CCS_AddString = "Slide Right Out (Уход вправо)" },
+							{ CCS_AddString = "Zoom Out Slam (Улёт вдаль)" },
+							{ CCS_AddString = "Elastic Tilt Out (Уход с наклоном)" },
+							{ CCS_AddString = "Spin Out (Вращение)" },
+							{ CCS_AddString = "Cinematic Blur Out (Film Impact)" },
+						},
+						AnimOutDuration = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 12, INP_MinScale = 3, INP_MaxScale = 60, INP_Integer = true,
+							LINKS_Name = "Длительность ухода (Кадры)",
+						},
+						AnimIntensity = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.1, INP_MaxScale = 2.5, LINKS_Name = "Сила / Амплитуда",
+						},
+						AnimBlur = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.0, INP_MaxScale = 2.0, LINKS_Name = "Motion Blur (Размытие)",
+						},
+						Sec_Shake = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 7, INP_Default = 1,
+							LINKS_Name = "⚡  CAMERA SHAKE  (Adobe Pack)", INP_External = false,
+						},
+						EnableShake = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Включить Тряску (Shake)", INP_Integer = true,
+						},
+						ShakeStyle = {
+							LINKID_DataType = "Number", INPID_InputControl = "ComboControl",
+							INP_Default = 0, INP_Integer = true, LINKS_Name = "Стиль тряски",
+							{ CCS_AddString = "Sapphire S_Shake (Плавная киношная)" },
+							{ CCS_AddString = "Handheld Camera (Ручная камера)" },
+							{ CCS_AddString = "Impact Hit Shake (Ударная под бит)" },
+							{ CCS_AddString = "Earthquake (Землетрясение)" },
+							{ CCS_AddString = "Twitch / Glitch Shake (Резкая дёрганая)" },
+							{ CCS_AddString = "Horizontal Whip (Горизонтальная)" },
+							{ CCS_AddString = "Vertical Bass (Вертикальная под бас)" },
+							{ CCS_AddString = "Zoom Pump Shake (Зум-пульсация)" },
+							{ CCS_AddString = "Wiggle / Drunk Cam (Плавающая)" },
+							{ CCS_AddString = "Micro Tension (Нервная дрожь)" },
+						},
+						ShakeAmp = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.0, INP_MaxScale = 3.0, LINKS_Name = "Сила тряски (Amplitude)",
+						},
+						ShakeSpeed = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.1, INP_MaxScale = 4.0, LINKS_Name = "Скорость (Frequency)",
+						},
+						ShakeTilt = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.0, INP_MinScale = 0.0, INP_MaxScale = 2.5, LINKS_Name = "Наклон (Tilt / Rotation)",
+						},
+						ShakeZoom = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 1.06, INP_MinScale = 1.0, INP_MaxScale = 1.4, LINKS_Name = "Зум от краёв (Auto-Zoom)",
+						},
+						ShakeBlur = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.6, INP_MinScale = 0.0, INP_MaxScale = 2.0, LINKS_Name = "Motion Blur тряски",
+						},
+						Sec_Extras = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							LBLC_DropDownButton = true, LBLC_NumInputs = 8, INP_Default = 1,
+							LINKS_Name = "★  ADOBE FX EXTRAS  (Sapphire / Twitch / BCC)", INP_External = false,
+						},
+						EnableRGBSplit = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "RGB Split (Twitch Chromatic)", INP_Integer = true,
+						},
+						RGBSplitAmt = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.6, INP_MinScale = 0.0, INP_MaxScale = 3.0, LINKS_Name = "Сила RGB Split",
+						},
+						EnableFlash = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Impact Flash (Sapphire S_Flash)", INP_Integer = true,
+						},
+						FlashAmt = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.8, INP_MinScale = 0.0, INP_MaxScale = 2.0, LINKS_Name = "Яркость вспышки",
+						},
+						EnableZoomBlur = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Radial Zoom Blur (BCC)", INP_Integer = true,
+						},
+						ZoomBlurAmt = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.5, INP_MinScale = 0.0, INP_MaxScale = 2.0, LINKS_Name = "Сила Zoom Blur",
+						},
+						EnableVignette = {
+							LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl",
+							CBC_TriState = false, INP_Default = 0, LINKS_Name = "Cinema Vignette (Lumetri)", INP_Integer = true,
+						},
+						VignetteAmt = {
+							LINKID_DataType = "Number", INPID_InputControl = "SliderControl",
+							INP_Default = 0.65, INP_MinScale = 0.0, INP_MaxScale = 1.0, LINKS_Name = "Сила виньетки",
+						},
+						UI_FooterCredit = {
+							LINKID_DataType = "Number", INPID_InputControl = "LabelControl",
+							INP_Passive = true, LBLC_DropDownButton = false,
+							LINKS_Name = "───────  swcasimiro Plugins  ───────", INP_External = false,
+						},
+					},
+				},
+
+				-- ==================== 0. ROUNDED CORNERS (TRUE ALPHA CLIP VIA MERGE IN) ====================
+				RoundMask = RectangleMask {
+					Inputs = {
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.5, 0.5 }, },
+						Width = Input { Value = 0.88, },
+						Height = Input { Value = 0.88, },
+						CornerRadius = Input { Value = 0.25, },
+						SoftEdge = Input { Value = 0.002, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, -148.5 } },
+				},
+				RoundMatteBG = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RoundMask", Source = "Mask", },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 1, },
+						TopLeftGreen = Input { Value = 1, },
+						TopLeftBlue = Input { Value = 1, },
+						TopLeftAlpha = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, -49.5 } },
+				},
+				RoundClip = Merge {
+					Inputs = {
+						Operator = Input { Value = FuID { "In" }, },
+						Background = Input { SourceOp = "RoundMatteBG", Source = "Output", },
+						Foreground = Input { SourceOp = "InputNode", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, 49.5 } },
+				},
+				RoundCut = Dissolve {
+					Transitions = { [0] = "DFTDissolve", },
+					Inputs = {
+						Mix = Input { Value = 0.0, Expression = "InputNode.EnableRound", },
+						Background = Input { SourceOp = "InputNode", Source = "Output", },
+						Foreground = Input { SourceOp = "RoundClip", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { -440, 49.5 } },
+				},
+
+				-- ==================== 1. TWO-COLOR GRADIENT ====================
+				GradMaskBG = Background {
+					Inputs = {
+						Width = Input { Value = 1920, }, Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Type = Input { Value = FuID { "Gradient" }, },
+						Start = Input { Value = { 0.15, 0.5 }, }, End = Input { Value = { 0.85, 0.5 }, },
+						Gradient = Input { Value = Gradient { Colors = { [0] = { 0, 0, 0, 0 }, [1] = { 1, 1, 1, 1 }, }, }, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, -247.5 } },
+				},
+				GradRotate = Transform {
+					Inputs = {
+						Angle = Input { Value = 0.0, Expression = "InputNode.GradAngle", },
+						Edges = Input { Value = 3, },
+						Input = Input { SourceOp = "GradMaskBG", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { -220, -247.5 } },
+				},
+				GradColor1 = Background {
+					Inputs = {
+						Width = Input { Value = 1920, }, Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.18, }, TopLeftGreen = Input { Value = 0.85, }, TopLeftBlue = Input { Value = 1.0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, -148.5 } },
+				},
+				GradColor2 = Background {
+					Inputs = {
+						Width = Input { Value = 1920, }, Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.88, }, TopLeftGreen = Input { Value = 0.22, }, TopLeftBlue = Input { Value = 1.0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -220, -148.5 } },
+				},
+				GradCombine = Merge {
+					Inputs = {
+						EffectMask = Input { SourceOp = "GradRotate", Source = "Output", },
+						Background = Input { SourceOp = "GradColor1", Source = "Output", },
+						Foreground = Input { SourceOp = "GradColor2", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { -110, -148.5 } },
+				},
+				GradStageMix = Merge {
+					Inputs = {
+						Blend = Input { Value = 0.0, Expression = "InputNode.EnableGrad * InputNode.GradAmount", },
+						Operator = Input { Value = FuID { "Atop" }, },
+						Background = Input { SourceOp = "RoundCut", Source = "Output", },
+						Foreground = Input { SourceOp = "GradCombine", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { -110, 49.5 } },
+				},
+
+				-- ==================== 2. LIGHT RAYS ====================
+				RaysBlur = DirectionalBlur {
+					Inputs = {
+						Type = Input { Value = 2, }, Length = Input { Value = 0.28, }, Center = Input { Value = { 0.5, 0.5 }, },
+						Input = Input { SourceOp = "GradStageMix", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 55, -82.5 } },
+				},
+				RaysGain = BrightnessContrast {
+					Inputs = { Gain = Input { Value = 1.6, }, Input = Input { SourceOp = "RaysBlur", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 165, -82.5 } },
+				},
+				RaysStageMix = Merge {
+					Inputs = {
+						Blend = Input { Value = 0.0, Expression = "InputNode.EnableRays * InputNode.RaysAmount", },
+						ApplyMode = Input { Value = FuID { "Screen" }, },
+						Background = Input { SourceOp = "GradStageMix", Source = "Output", },
+						Foreground = Input { SourceOp = "RaysGain", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 165, 49.5 } },
+				},
+
+				-- ==================== 3. GLOW ====================
+				GlowCore = SoftGlow {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						Threshold = Input { Value = 0.45, }, Gain = Input { Value = 0.85, }, XGlowSize = Input { Value = 16.0, },
+						Input = Input { SourceOp = "RaysStageMix", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, -82.5 } },
+				},
+				GlowWide = SoftGlow {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						Threshold = Input { Value = 0.45, }, Gain = Input { Value = 0.75, }, XGlowSize = Input { Value = 58.0, },
+						Input = Input { SourceOp = "GlowCore", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, -82.5 } },
+				},
+				GlowStageMix = Merge {
+					Inputs = {
+						Blend = Input { Value = 0.75, Expression = "InputNode.EnableGlow * InputNode.GlowAmount", },
+						ApplyMode = Input { Value = FuID { "Screen" }, },
+						Background = Input { SourceOp = "RaysStageMix", Source = "Output", },
+						Foreground = Input { SourceOp = "GlowWide", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+				},
+
+				-- ==================== 4. ADOBE EXTRAS ====================
+				ExGainR = ColorGain {
+					Inputs = { GainRed = Input { Value = 1, }, GainGreen = Input { Value = 0, }, GainBlue = Input { Value = 0, },
+						Input = Input { SourceOp = "GlowStageMix", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 550, -148.5 } },
+				},
+				ExGainG = ColorGain {
+					Inputs = { GainRed = Input { Value = 0, }, GainGreen = Input { Value = 1, }, GainBlue = Input { Value = 0, },
+						Input = Input { SourceOp = "GlowStageMix", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 550, -82.5 } },
+				},
+				ExGainB = ColorGain {
+					Inputs = { GainRed = Input { Value = 0, }, GainGreen = Input { Value = 0, }, GainBlue = Input { Value = 1, },
+						Input = Input { SourceOp = "GlowStageMix", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 550, -16.5 } },
+				},
+				ExShiftR = Transform {
+					Inputs = { Center = Input { Value = { 0.5, 0.5 }, Expression = "iif(InputNode.EnableRGBSplit==0, Point(0.5,0.5), Point(0.5 + 0.008*InputNode.RGBSplitAmt, 0.5))", }, Edges = Input { Value = 3, },
+						Input = Input { SourceOp = "ExGainR", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 660, -148.5 } },
+				},
+				ExShiftB = Transform {
+					Inputs = { Center = Input { Value = { 0.5, 0.5 }, Expression = "iif(InputNode.EnableRGBSplit==0, Point(0.5,0.5), Point(0.5 - 0.008*InputNode.RGBSplitAmt, 0.5))", }, Edges = Input { Value = 3, },
+						Input = Input { SourceOp = "ExGainB", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 660, -16.5 } },
+				},
+				ExMergeRG = Merge {
+					Inputs = { Gain = Input { Value = 0, }, Background = Input { SourceOp = "ExGainG", Source = "Output", }, Foreground = Input { SourceOp = "ExShiftR", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 770, -115.5 } },
+				},
+				ExMergeRGB = Merge {
+					Inputs = { Gain = Input { Value = 0, }, Background = Input { SourceOp = "ExMergeRG", Source = "Output", }, Foreground = Input { SourceOp = "ExShiftB", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 770, -49.5 } },
+				},
+				ExRGBSwitch = Dissolve {
+					Transitions = { [0] = "DFTDissolve", },
+					Inputs = { Mix = Input { Value = 0.0, Expression = "InputNode.EnableRGBSplit", },
+						Background = Input { SourceOp = "GlowStageMix", Source = "Output", },
+						Foreground = Input { SourceOp = "ExMergeRGB", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 770, 49.5 } },
+				},
+				ExFlashNode = BrightnessContrast {
+					Inputs = { Gain = Input { Value = 1.0, Expression = "iif(InputNode.EnableFlash==0, 1.0, 1.0 + 2.5*InputNode.FlashAmt*exp(-max(0,time-comp.RenderStart)*0.32))", },
+						Input = Input { SourceOp = "ExRGBSwitch", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 880, 49.5 } },
+				},
+				ExZoomBlur = DirectionalBlur {
+					Inputs = { Type = Input { Value = 2, }, Length = Input { Value = 0.0, Expression = "iif(InputNode.EnableZoomBlur==0, 0.0, 0.14*InputNode.ZoomBlurAmt)", },
+						Center = Input { Value = { 0.5, 0.5 }, },
+						Input = Input { SourceOp = "ExFlashNode", Source = "Output", }, },
+					ViewInfo = OperatorInfo { Pos = { 990, 49.5 } },
+				},
+				ExVigMask = EllipseMask {
+					Inputs = {
+						Invert = Input { Value = 1, }, SoftEdge = Input { Value = 0.28, },
+						MaskWidth = Input { Value = 1920, }, MaskHeight = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Width = Input { Value = 0.92, }, Height = Input { Value = 0.92, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1100, -82.5 } },
+				},
+				ExVigBlack = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "ExVigMask", Source = "Mask", },
+						Width = Input { Value = 1920, }, Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0, }, TopLeftGreen = Input { Value = 0, }, TopLeftBlue = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1100, -16.5 } },
+				},
+				ExVigMix = Merge {
+					Inputs = {
+						Blend = Input { Value = 0.0, Expression = "InputNode.EnableVignette * InputNode.VignetteAmt", },
+						Background = Input { SourceOp = "ExZoomBlur", Source = "Output", },
+						Foreground = Input { SourceOp = "ExVigBlack", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1100, 49.5 } },
+				},
+
+				-- ==================== 5A. ANIMATION IN ====================
+				AnimInTransform = Transform {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "Point(iif(InputNode.EnableAnimIn==0, 0.5, iif(InputNode.AnimInStyle==3, 0.5 + 0.28*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==4, 0.5 - 0.28*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==9, 0.5 + 0.012*InputNode.AnimIntensity*sin(max(0,time-comp.RenderStart)*1.7)*cos(max(0,time-comp.RenderStart)*0.9), 0.5)))), iif(InputNode.EnableAnimIn==0, 0.5, iif(InputNode.AnimInStyle==1, 0.5 - 0.24*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==2, 0.5 + 0.24*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==9, 0.5 + 0.012*InputNode.AnimIntensity*cos(max(0,time-comp.RenderStart)*2.1)*sin(max(0,time-comp.RenderStart)*1.3), iif(InputNode.AnimInStyle==10, 0.5 + 0.018*InputNode.AnimIntensity*sin(max(0,time-comp.RenderStart)*0.08), 0.5))))))", },
+						Size = Input { Value = 1.0, Expression = "iif(InputNode.EnableAnimIn==0, 1, iif(InputNode.AnimInStyle==0, max(0.01, 1 + (iif(min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))<1,1-exp(-6*min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))*cos(min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))*9.5),1)-1)*InputNode.AnimIntensity), iif(InputNode.AnimInStyle==5, max(0.01, 1 + 1.4*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3)), iif(InputNode.AnimInStyle==6, max(0.01, 1 + (iif(min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))<1,1-exp(-6*min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))*cos(min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))*9.5),1)-1)*InputNode.AnimIntensity), iif(InputNode.AnimInStyle==7, max(0.01, 1 - (1-(1-(1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3))*0.85*InputNode.AnimIntensity), iif(InputNode.AnimInStyle==8, 1 + 0.08*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==10, 1 + 0.03*InputNode.AnimIntensity*sin(max(0,time-comp.RenderStart)*0.09), 1)))))))", },
+						Angle = Input { Value = 0.0, Expression = "iif(InputNode.EnableAnimIn==0, 0, iif(InputNode.AnimInStyle==6, -12*InputNode.AnimIntensity*exp(-5*min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))*cos(min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))*9.5), iif(InputNode.AnimInStyle==7, -90*InputNode.AnimIntensity*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==9, 1.4*InputNode.AnimIntensity*sin(max(0,time-comp.RenderStart)*1.5), iif(InputNode.AnimInStyle==10, 1.2*InputNode.AnimIntensity*cos(max(0,time-comp.RenderStart)*0.06), 0)))))", },
+						Input = Input { SourceOp = "ExVigMix", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1265, 49.5 } },
+				},
+				AnimInBlurNode = Blur {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						XBlurSize = Input { Value = 0.0, Expression = "iif(InputNode.EnableAnimIn==0, 0, iif(InputNode.AnimInStyle==5, 28*InputNode.AnimBlur*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==8, 32*InputNode.AnimBlur*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), iif(InputNode.AnimInStyle==1 or InputNode.AnimInStyle==2 or InputNode.AnimInStyle==3 or InputNode.AnimInStyle==4 or InputNode.AnimInStyle==7, 14*InputNode.AnimBlur*((1-min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration))))^3), 0))))", },
+						Input = Input { SourceOp = "AnimInTransform", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1375, 49.5 } },
+				},
+				AnimClearBG = Background {
+					Inputs = {
+						Width = Input { Value = 1920, }, Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, }, TopLeftAlpha = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1485, 148.5 } },
+				},
+				AnimInOpacity = Merge {
+					Inputs = {
+						Blend = Input { Value = 1.0, Expression = "iif(InputNode.EnableAnimIn==0, 1, iif(InputNode.AnimInStyle==9 or InputNode.AnimInStyle==10, 1, iif(InputNode.AnimInStyle==0 or InputNode.AnimInStyle==5 or InputNode.AnimInStyle==6, min(1, max(0,time-comp.RenderStart)/2), min(1, min(1,max(0,max(0,time-comp.RenderStart)/max(1,InputNode.AnimInDuration)))*1.8))))", },
+						Background = Input { SourceOp = "AnimClearBG", Source = "Output", },
+						Foreground = Input { SourceOp = "AnimInBlurNode", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1485, 49.5 } },
+				},
+
+				-- ==================== 5B. ANIMATION OUT ====================
+				AnimOutTransform = Transform {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "Point(iif(InputNode.EnableAnimOut==0, 0.5, iif(InputNode.AnimOutStyle==3, 0.5 - 0.28*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), iif(InputNode.AnimOutStyle==4, 0.5 + 0.28*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), 0.5))), iif(InputNode.EnableAnimOut==0, 0.5, iif(InputNode.AnimOutStyle==1, 0.5 - 0.24*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), iif(InputNode.AnimOutStyle==2, 0.5 + 0.24*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), 0.5))))", },
+						Size = Input { Value = 1.0, Expression = "iif(InputNode.EnableAnimOut==0, 1, iif(InputNode.AnimOutStyle==0, iif(min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration)))<1,max(0.01,1+0.22*InputNode.AnimIntensity*sin((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))*3.14159)*(1-(1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration)))))-((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^2.6)*min(1.5,InputNode.AnimIntensity)),1), iif(InputNode.AnimOutStyle==5, max(0.01, 1 + 1.4*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3)), iif(InputNode.AnimOutStyle==6, iif(min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration)))<1,max(0.01,1+0.22*InputNode.AnimIntensity*sin((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))*3.14159)*(1-(1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration)))))-((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^2.6)*min(1.5,InputNode.AnimIntensity)),1), iif(InputNode.AnimOutStyle==7, max(0.01, 1 - 0.85*min(1.1,InputNode.AnimIntensity)*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3)), iif(InputNode.AnimOutStyle==8, 1 + 0.08*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), 1))))))", },
+						Angle = Input { Value = 0.0, Expression = "iif(InputNode.EnableAnimOut==0, 0, iif(InputNode.AnimOutStyle==6, 12*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), iif(InputNode.AnimOutStyle==7, 90*InputNode.AnimIntensity*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), 0)))", },
+						Input = Input { SourceOp = "AnimInOpacity", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1595, 49.5 } },
+				},
+				AnimOutBlurNode = Blur {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						XBlurSize = Input { Value = 0.0, Expression = "iif(InputNode.EnableAnimOut==0, 0, iif(InputNode.AnimOutStyle==5, 28*InputNode.AnimBlur*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), iif(InputNode.AnimOutStyle==8, 32*InputNode.AnimBlur*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), iif(InputNode.AnimOutStyle==1 or InputNode.AnimOutStyle==2 or InputNode.AnimOutStyle==3 or InputNode.AnimOutStyle==4 or InputNode.AnimOutStyle==7, 14*InputNode.AnimBlur*((1-min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration))))^3), 0))))", },
+						Input = Input { SourceOp = "AnimOutTransform", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1705, 49.5 } },
+				},
+				AnimOutOpacity = Merge {
+					Inputs = {
+						Blend = Input { Value = 1.0, Expression = "iif(InputNode.EnableAnimOut==0, 1, iif(InputNode.AnimOutStyle==0 or InputNode.AnimOutStyle==5 or InputNode.AnimOutStyle==6, min(1, max(0,comp.RenderEnd-time)/2), min(1, min(1,max(0,max(0,comp.RenderEnd-time)/max(1,InputNode.AnimOutDuration)))*1.8)))", },
+						Background = Input { SourceOp = "AnimClearBG", Source = "Output", },
+						Foreground = Input { SourceOp = "AnimOutBlurNode", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1815, 49.5 } },
+				},
+
+				-- ==================== 6. ADOBE CAMERA SHAKE ====================
+				ShakeTransform = Transform {
+					Inputs = {
+						Edges = Input { Value = 3, },
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "iif(InputNode.EnableShake==0, Point(0.5, 0.5), Point(0.5 + (iif(InputNode.ShakeStyle==0, 0.018*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.55)+0.55*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.23)+0.25*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.1)), iif(InputNode.ShakeStyle==1, 0.011*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.19)+0.5*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.43)+0.2*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.87)), iif(InputNode.ShakeStyle==2, 0.055*exp(-max(0,time-comp.RenderStart)*0.22)*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.4), iif(InputNode.ShakeStyle==3, 0.036*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.9)+0.65*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*4.7)+0.4*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*6.1)), iif(InputNode.ShakeStyle==4, 0.032*iif(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.7)>0.65, sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*9.3), 0), iif(InputNode.ShakeStyle==5, 0.042*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.8)+0.35*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*3.6)), iif(InputNode.ShakeStyle==6, 0.004*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.4), iif(InputNode.ShakeStyle==7, 0.009*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.2), iif(InputNode.ShakeStyle==8, 0.024*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.13)+0.45*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.29)), 0.008*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*4.8)+0.6*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*7.3))))))))))))*InputNode.ShakeAmp, 0.5 + (iif(InputNode.ShakeStyle==0, 0.018*(cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.61)+0.5*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.37)+0.25*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.4)), iif(InputNode.ShakeStyle==1, 0.012*(cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.23)+0.45*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.51)+0.2*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.93)), iif(InputNode.ShakeStyle==2, 0.055*exp(-max(0,time-comp.RenderStart)*0.22)*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.7), iif(InputNode.ShakeStyle==3, 0.038*(cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*3.1)+0.65*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*5.2)+0.4*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*6.9)), iif(InputNode.ShakeStyle==4, 0.022*iif(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.7)>0.65, cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*8.1), 0), iif(InputNode.ShakeStyle==5, 0.004*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.5), iif(InputNode.ShakeStyle==6, 0.045*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.9)+0.35*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*3.8)), iif(InputNode.ShakeStyle==7, 0.011*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.4), iif(InputNode.ShakeStyle==8, 0.026*(cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.15)+0.4*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.31)), 0.008*(cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*5.1)+0.6*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*7.9))))))))))))*InputNode.ShakeAmp))", },
+						Size = Input { Value = 1.0, Expression = "iif(InputNode.EnableShake==0, 1.0, iif(InputNode.ShakeStyle==7, InputNode.ShakeZoom + 0.085*InputNode.ShakeAmp*abs(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.95)), iif(InputNode.ShakeStyle==2, InputNode.ShakeZoom + 0.09*InputNode.ShakeAmp*exp(-max(0,time-comp.RenderStart)*0.22), InputNode.ShakeZoom)))", },
+						Angle = Input { Value = 0.0, Expression = "iif(InputNode.EnableShake==0, 0, (iif(InputNode.ShakeStyle==0, 1.8*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.48)+0.45*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.1)), iif(InputNode.ShakeStyle==1, 1.1*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.17)+0.4*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.39)), iif(InputNode.ShakeStyle==2, 5.5*exp(-max(0,time-comp.RenderStart)*0.22)*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.1), iif(InputNode.ShakeStyle==3, 3.4*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*2.6)+0.5*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*4.9)), iif(InputNode.ShakeStyle==4, 3.8*iif(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.7)>0.65, sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*7.7), 0), iif(InputNode.ShakeStyle==5, 1.4*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.8), iif(InputNode.ShakeStyle==6, 0.9*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.9), iif(InputNode.ShakeStyle==7, 2.4*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.1), iif(InputNode.ShakeStyle==8, 3.2*(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.11)+0.4*cos((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*0.24)), 0.9*sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*5.5)))))))))))*InputNode.ShakeAmp*InputNode.ShakeTilt)", },
+						Input = Input { SourceOp = "AnimOutOpacity", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1925, 49.5 } },
+				},
+				ShakeBlurNode = Blur {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						XBlurSize = Input { Value = 0.0, Expression = "iif(InputNode.EnableShake==0, 0, iif(InputNode.ShakeStyle==2, 12*InputNode.ShakeBlur*InputNode.ShakeAmp*exp(-max(0,time-comp.RenderStart)*0.22), iif(InputNode.ShakeStyle==3, 6*InputNode.ShakeBlur*InputNode.ShakeAmp, iif(InputNode.ShakeStyle==4, 10*InputNode.ShakeBlur*InputNode.ShakeAmp*iif(sin((max(0,time-comp.RenderStart)*InputNode.ShakeSpeed)*1.7)>0.65, 1, 0), iif(InputNode.ShakeStyle==5 or InputNode.ShakeStyle==6, 5*InputNode.ShakeBlur*InputNode.ShakeAmp, 2.2*InputNode.ShakeBlur*InputNode.ShakeAmp)))))", },
+						Input = Input { SourceOp = "ShakeTransform", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2035, 49.5 } },
+				},
+
+				-- ==================== MASTER MIX ====================
+				MasterMix = Dissolve {
+					Transitions = { [0] = "DFTDissolve", },
+					Inputs = {
+						Mix = Input { Value = 1.0, },
+						Background = Input { SourceOp = "InputNode", Source = "Output", },
+						Foreground = Input { SourceOp = "ShakeBlurNode", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2145, 49.5 } },
+				},
+			},
+		},
+	},
+}
